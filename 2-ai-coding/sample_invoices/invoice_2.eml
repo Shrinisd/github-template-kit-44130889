@@ -1,0 +1,19 @@
+From: BrightNet Broadband <accounts@brightnet.example>
+To: accounts@customer.example
+Subject: Invoice BN-5520 from BrightNet Broadband
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Ravi Kumar,
+
+Here are your billing details.
+
+Invoice Number: BN-5520
+Invoice Date: 2026-11-05
+Due Date: 2026-11-20
+Bill To: Ravi Kumar
+Total Amount Due: INR 1,179.00
+
+Thank you,
+BrightNet Broadband

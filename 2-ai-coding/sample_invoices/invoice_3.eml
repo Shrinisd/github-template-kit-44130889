@@ -1,0 +1,19 @@
+From: PaperTrail Supplies <invoices@papertrail.example>
+To: accounts@customer.example
+Subject: Invoice PT-0347 from PaperTrail Supplies
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Meera Designs,
+
+Here are your billing details.
+
+Invoice Number: PT-0347
+Invoice Date: 2026-11-10
+Due Date: 2026-11-25
+Bill To: Meera Designs
+Total Amount Due: INR 8,640.50
+
+Thank you,
+PaperTrail Supplies

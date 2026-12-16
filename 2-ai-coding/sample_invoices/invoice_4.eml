@@ -1,0 +1,19 @@
+From: SwiftShip Couriers <finance@swiftship.example>
+To: accounts@customer.example
+Subject: Invoice SS-7781 from SwiftShip Couriers
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Dear Kiran Stores,
+
+Here are your billing details.
+
+Invoice Number: SS-7781
+Invoice Date: 2026-11-14
+Due Date: 2026-11-29
+Bill To: Kiran Stores
+Total Amount Due: INR 3,215.75
+
+Thank you,
+SwiftShip Couriers
