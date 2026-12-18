@@ -1,6 +1,7 @@
 # Invoice Extraction Log
 
-Last run: 2026-12-16 15:38:39
+Last run: 2026-12-18 09:56:33  
+Source: sample_invoices/  
 Files processed: 5
 
 | File | Vendor | Invoice Number | Invoice Date | Due Date | Bill To | Total Amount |

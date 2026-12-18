@@ -1,4 +1,4 @@
-"""Reads 5 sample billing-invoice emails, extracts key fields and saves them to log.md."""
+"""Reads billing-invoice emails, extracts key fields and saves them to log.md."""
 import re
 from datetime import datetime
 from email import policy
@@ -72,13 +72,20 @@ def extract_invoice(filename, raw):
     return record, body
 
 
-def write_log(records):
+def to_number(text):
+    """Turn 'INR 2,499.00' into 2499.0 (0.0 if there is no number)."""
+    match = re.search(r"\d[\d,]*(?:\.\d+)?", text)
+    return float(match.group().replace(",", "")) if match else 0.0
+
+
+def write_log(records, source):
     """Save the extracted data to log.md as a Markdown table."""
     headers = list(records[0])
     lines = [
         "# Invoice Extraction Log",
         "",
-        f"Last run: {datetime.now():%Y-%m-%d %H:%M:%S}",
+        f"Last run: {datetime.now():%Y-%m-%d %H:%M:%S}  ",
+        f"Source: {source}  ",
         f"Files processed: {len(records)}",
         "",
         "| " + " | ".join(headers) + " |",
@@ -90,26 +97,64 @@ def write_log(records):
     LOG_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-st.set_page_config(page_title="Invoice Extractor", layout="wide")
+st.set_page_config(page_title="Invoice Extractor", page_icon="🧾", layout="wide")
+st.markdown(
+    """
+    <style>
+    h1 { color: #3B82C4; }
+    [data-testid="stMetric"] {
+        background: rgba(59, 130, 196, 0.10);
+        border-radius: 8px;
+        padding: 12px 16px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.title("Email Billing Invoice Extractor")
+st.write("Reads billing-invoice emails, pulls out the key details and saves them to `log.md`.")
 
 create_samples()
-files = sorted(SAMPLE_DIR.glob("*.eml"))
-st.write(f"Loaded **{len(files)}** invoice emails from `sample_invoices/`.")
 
-results = [extract_invoice(f.name, f.read_bytes()) for f in files]
+with st.sidebar:
+    st.header("Choose invoices")
+    uploaded = st.file_uploader(
+        "Upload invoice emails (.eml or .txt)", type=["eml", "txt"], accept_multiple_files=True
+    )
+    st.caption("Upload nothing to use the 5 sample invoices.")
+
+if uploaded:
+    inputs = [(f.name, f.getvalue()) for f in uploaded]
+    source = "uploaded files"
+else:
+    inputs = [(p.name, p.read_bytes()) for p in sorted(SAMPLE_DIR.glob("*.eml"))]
+    source = "sample_invoices/"
+
+results = [extract_invoice(name, raw) for name, raw in inputs]
 records = [record for record, _ in results]
 
-st.subheader("Extracted data")
-st.dataframe(pd.DataFrame(records), hide_index=True)
+col1, col2, col3 = st.columns(3)
+col1.metric("Invoices processed", len(records))
+col2.metric("Vendors", len({r["Vendor"] for r in records}))
+col3.metric("Total billed", f"{sum(to_number(r['Total Amount']) for r in records):,.2f}")
 
-write_log(records)
-st.success("Output saved to log.md")
+try:
+    write_log(records, source)
+    st.success(f"Output saved to log.md (source: {source})")
+except OSError:
+    st.warning("Could not write log.md in this environment.")
 
-st.subheader("Input emails")
-for record, body in results:
-    with st.expander(f"{record['File']} - {record['Vendor']}"):
-        st.text(body)
+tab_data, tab_emails, tab_log = st.tabs(["Extracted data", "Input emails", "log.md"])
 
-st.subheader("log.md")
-st.code(LOG_FILE.read_text(encoding="utf-8"), language="markdown")
+with tab_data:
+    st.dataframe(pd.DataFrame(records), hide_index=True)
+
+with tab_emails:
+    for record, body in results:
+        with st.expander(f"{record['File']} - {record['Vendor']}"):
+            st.text(body)
+
+with tab_log:
+    if LOG_FILE.exists():
+        st.code(LOG_FILE.read_text(encoding="utf-8"), language="markdown")
