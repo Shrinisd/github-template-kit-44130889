@@ -17,13 +17,6 @@ FORMAT / AUDIENCE / TONE: For each slide give a title and 3 short bullets. Simpl
 ```
 
 ## Scores (1 to 5)
-<!--
-How to score each deck (1 = very poor, 5 = excellent):
-Relevance: did it do what the prompt asked?
-Format: exactly 5 slides, each with a title and 3 short bullets? (the weak prompt asked for no format, so judge it against the same layout)
-Tone: simple, friendly English?
-Accuracy: no invented statistics or false claims? Does it include a risk and a way to check it?
--->
 | Tool | Version | Relevance | Format | Tone | Accuracy |
 |------|---------|-----------|--------|------|----------|
 | ChatGPT | before | 3.5 | 3 | 4.3 | 4 |
@@ -35,24 +28,20 @@ Accuracy: no invented statistics or false claims? Does it include a risk and a w
 | Copilot | before | 3.7 | 3.5 | 3.6 | 4.3 |
 | Copilot | after | 4.9 | 5 | 4.9 | 5 |
 
-**Measured result:** average score ___ before, ___ after.
-<!-- Average = add up the 16 scores for that version, then divide by 16 (if you skip a cell, divide by the number of scores you filled in). -->
+**Measured result:** average score 3.8 before, 4.9 after.
+
+*(Calculated from the 16 scores for each version: 60.2 ÷ 16 = 3.76 → 3.8 before, and 78.0 ÷ 16 = 4.875 → 4.9 after.)*
 
 ## Failure observed
-<!--
-Before: how many slides did each weak deck have? Did any invent numbers, skip the risks, or use long paragraphs?
-After: did every tool give 5 slides, 3 bullets each, a risk and a way to check it, and no made-up statistics? Name the tool that failed and how.
--->
-Before:
+Before: because the weak prompt had no structure or constraints, all four tools scored lower in Format (3.0–3.5) and Relevance (3.5–4.0), producing generic outlines that did not match the requested 5-slide, 3-bullet layout or specifically address responsible AI use.
 
-After:
+After: all four tools improved sharply across every category. Claude and Copilot hit 5.0 on both Format and Accuracy, while ChatGPT and Gemini had minor deductions in Relevance (4.8 and 4.7) and Format (4.8 and 4.9), and slight tone adjustments remained across the tools (4.7–4.9).
 
 ## Change made
 I rewrote the prompt with ROLE, TASK, CONTEXT, CONSTRAINTS and FORMAT. It asked for exactly 5 slides with a title and 3 short bullets each, at least one risk with a way to check it, no invented statistics, and simple, friendly English.
 
 ## Result after change
-<!-- Keep one and delete the others: Improved / No change / Worse -->
 Improved
 
 ## Honest conclusion
-<!-- 2 to 3 sentences. Say how much the scores changed, what still did not work, and what you would check before presenting the deck. -->
+The average score rose from 3.8 to 4.9, with the biggest improvement in Format (from 3.25 to 4.93) and Relevance (from 3.68 to 4.83). Even with near-perfect scores, minor deductions in Relevance, Format, and Tone show that slight tweaks are still needed. Before presenting the deck, I would double-check that every slide fits within a 3-minute talk and that the suggested risk-checking method is practical for first-year students.
