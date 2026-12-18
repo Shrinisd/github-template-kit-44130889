@@ -3,7 +3,7 @@
 A Streamlit app that reads billing-invoice emails (all fictional), extracts the key fields and saves them to `log.md`. It opens with 5 sample invoices already loaded, and you can also upload your own `.eml` or `.txt` invoices from the sidebar.
 
 ## Live app
-https://(link goes here after deploying)
+https://invoice-extractor-889.streamlit.app
 
 ## Code written by AI
 - **Tool used:** Claude
